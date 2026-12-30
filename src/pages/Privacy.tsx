@@ -36,10 +36,11 @@ export default function Privacy() {
 
       <h2>Cookies and Visit Counting</h2>
       <p>
-        We use a visitor counting service called Simply Visible to see how many people use the Site
-        and which pages they read. It may store a small cookie or similar record in your browser. If
-        you choose &ldquo;No thanks&rdquo; on our cookie notice, we remember that and stop loading it
-        on later pages and visits. You can also clear or block cookies in your browser settings.
+        We use two visitor counting services, Simply Visible and Umami, to see how many people use
+        the Site and which pages they read. They may store a small cookie or similar record in your
+        browser. If you choose &ldquo;No thanks&rdquo; on our cookie notice, we remember that and
+        stop counting your visits from then on. You can also clear or block cookies in your browser
+        settings.
       </p>
       <p>
         We show our Google rating on the Site, but your browser does not contact Google for it. The

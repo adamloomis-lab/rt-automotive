@@ -47,7 +47,7 @@ function headBlock(meta) {
   ]
   for (const node of meta.jsonLd) {
     tags.push(
-      `<script type="application/ld+json">${JSON.stringify(node).replace(/</g, '\\u003c')}</script>`,
+      `<script type="application/ld+json" data-seo="jsonld">${JSON.stringify(node).replace(/</g, '\\u003c')}</script>`,
     )
   }
   return tags.join('\n    ')

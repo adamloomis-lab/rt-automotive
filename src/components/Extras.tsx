@@ -38,13 +38,17 @@ function track() {
   document.body.append(s)
 }
 
-// Visitor counting (Simply Visible) runs unless the visitor says no.
+// Umami is added to every page by Netlify, not by this code. This is its own off switch.
+function stopUmami() { try { localStorage.setItem('umami.disabled', '1') } catch { /* private mode */ } }
+
+// Visitor counting (Simply Visible and Umami) runs unless the visitor says no.
 export function CookieBanner() {
   const [show, setShow] = useState(false)
   useEffect(() => {
     let said: string | null = null
     try { said = localStorage.getItem(KEY) } catch { /* private mode */ }
-    if (said !== 'declined') track()
+    if (said === 'declined') stopUmami()
+    else track()
     if (said) return
     const t = setTimeout(() => setShow(true), 2500)
     return () => clearTimeout(t)
@@ -52,6 +56,7 @@ export function CookieBanner() {
   if (!show) return null
   const say = (v: 'accepted' | 'declined') => {
     try { localStorage.setItem(KEY, v) } catch { /* private mode */ }
+    if (v === 'declined') stopUmami()
     setShow(false)
   }
   return (
