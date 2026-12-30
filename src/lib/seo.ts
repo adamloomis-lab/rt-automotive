@@ -1,14 +1,10 @@
 import {
   company,
   openingHours,
-  reviews,
-  ratingSummary,
   services,
   faqs as FAQS,
 } from '../data/site'
 
-// Production target domain. Staging serves from rt-auto-transmission.netlify.app
-// until cutover. Canonicals, sitemap, OG and schema all point here.
 export const SITE_URL = 'https://www.rtwadsworth.com'
 
 const OG_IMAGE = '/images/og-image.jpg'
@@ -28,32 +24,13 @@ function openingHoursSpec() {
   }))
 }
 
-function aggregateRating() {
-  return {
-    '@type': 'AggregateRating',
-    ratingValue: ratingSummary.value,
-    reviewCount: String(ratingSummary.count),
-    bestRating: '5',
-    worstRating: '1',
-  }
-}
-
-function reviewNodes() {
-  return reviews.map((r) => ({
-    '@type': 'Review',
-    reviewBody: r.quote,
-    author: { '@type': 'Person', name: r.name },
-    reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5' },
-  }))
-}
-
 function offerCatalog() {
   return {
     '@type': 'OfferCatalog',
     name: 'Automotive & Transmission Services',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.blurb },
+      itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: pageUrl(`/services/${s.slug}`) },
     })),
   }
 }
@@ -68,10 +45,10 @@ export function shopSchema() {
     legalName: company.legalName,
     url: SITE_URL,
     image: abs(OG_IMAGE),
-    logo: abs('/images/logo-full.png'),
+    logo: abs('/images/logo.webp'),
     telephone: company.phone,
     priceRange: '$$',
-    description: company.shortBlurb,
+    description: company.blurb,
     slogan: company.tagline,
     address: {
       '@type': 'PostalAddress',
@@ -91,8 +68,6 @@ export function shopSchema() {
       { '@type': 'AdministrativeArea', name: 'Medina County, OH' },
     ],
     openingHoursSpecification: openingHoursSpec(),
-    aggregateRating: aggregateRating(),
-    review: reviewNodes(),
     hasOfferCatalog: offerCatalog(),
     contactPoint: {
       '@type': 'ContactPoint',
@@ -101,7 +76,7 @@ export function shopSchema() {
       areaServed: 'US',
       availableLanguage: 'English',
     },
-    sameAs: [company.social.facebook],
+    sameAs: [company.facebook, company.google],
   }
 }
 
@@ -113,22 +88,23 @@ export function websiteSchema() {
     url: SITE_URL,
     name: company.name,
     alternateName: 'R/T Automotive Wadsworth',
-    description: company.shortBlurb,
+    description: company.blurb,
     inLanguage: 'en-US',
     publisher: { '@id': `${SITE_URL}/#shop` },
   }
 }
 
-function serviceSchema() {
-  return services.map((s) => ({
+function serviceSchema(s: (typeof services)[number]) {
+  return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: s.title,
-    description: s.blurb,
+    description: s.metaDescription,
     serviceType: s.title,
+    url: pageUrl(`/services/${s.slug}`),
     provider: { '@id': `${SITE_URL}/#shop` },
     areaServed: { '@type': 'City', name: 'Wadsworth, OH' },
-  }))
+  }
 }
 
 function faqSchema() {
@@ -170,25 +146,38 @@ export function getPageMeta(rawPath: string): PageMeta {
   const path = rawPath !== '/' ? rawPath.replace(/\/$/, '') : '/'
   const ogImage = abs(OG_IMAGE)
 
+  const service = services.find((s) => path === `/services/${s.slug}`)
+  if (service)
+    return {
+      title: service.metaTitle,
+      description: service.metaDescription,
+      canonical: pageUrl(path),
+      ogImage,
+      jsonLd: [
+        shopSchema(),
+        serviceSchema(service),
+        breadcrumb([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: service.title, path }]),
+      ],
+    }
+
   switch (path) {
     case '/':
       return {
-        title: 'R/T Automotive & Transmission | Transmission Repair & Auto Service in Wadsworth, OH',
-        description: `${company.shortBlurb} Call ${company.phone}.`,
+        title: 'Transmission & Auto Repair in Wadsworth, OH | R/T Automotive',
+        description: `Told you need a transmission? Maybe not. R/T finds what is really wrong and fixes only that. Family owned at 349 Main St, Wadsworth. ${company.phone}`,
         canonical: pageUrl('/'),
         ogImage,
-        jsonLd: [shopSchema(), websiteSchema(), faqSchema()],
+        jsonLd: [shopSchema(), websiteSchema()],
       }
     case '/services':
       return {
-        title: 'Services | Transmission, Brakes, Diagnostics & Auto Repair | R/T Automotive, Wadsworth OH',
+        title: 'Auto Repair Services in Wadsworth, OH | R/T Automotive',
         description:
-          'Transmission rebuilds and service, engine diagnostics, brakes, clutch repair and full auto maintenance on all makes and models. Honest work at a fair price in Wadsworth, OH.',
+          'Transmission rebuilds and service, engine diagnostics, brakes, clutch repair and full auto maintenance on all makes and models. 349 Main St, Wadsworth, OH.',
         canonical: pageUrl('/services'),
         ogImage,
         jsonLd: [
           shopSchema(),
-          ...serviceSchema(),
           breadcrumb([
             { name: 'Home', path: '/' },
             { name: 'Services', path: '/services' },
@@ -197,9 +186,9 @@ export function getPageMeta(rawPath: string): PageMeta {
       }
     case '/about':
       return {
-        title: 'About R/T Automotive & Transmission | Family-Run Shop in Wadsworth, OH',
+        title: 'About R/T Automotive | Family-Owned Shop in Wadsworth, OH',
         description:
-          "Meet the team behind R/T Automotive & Transmission, Wadsworth's honest, family-run transmission and auto repair shop known for fair pricing, fast turnaround and plain-language answers.",
+          'Family owned on Main Street in Wadsworth, Ohio. See how R/T Automotive & Transmission got its start, and why we test before we talk about a new transmission.',
         canonical: pageUrl('/about'),
         ogImage,
         jsonLd: [
@@ -261,7 +250,7 @@ export function getPageMeta(rawPath: string): PageMeta {
       return {
         title: 'Page Not Found | R/T Automotive & Transmission',
         description:
-          "Sorry, we couldn't find that page. R/T Automotive & Transmission is Wadsworth's trusted transmission and auto repair shop.",
+          "That page is not here. Find transmission and auto repair in Wadsworth, Ohio at R/T Automotive & Transmission.",
         canonical: pageUrl(path),
         ogImage,
         jsonLd: [shopSchema()],
@@ -272,6 +261,7 @@ export function getPageMeta(rawPath: string): PageMeta {
 export const ALL_ROUTES: string[] = [
   '/',
   '/services',
+  ...services.map((s) => `/services/${s.slug}`),
   '/about',
   '/contact',
   '/privacy',

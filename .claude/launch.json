@@ -1,11 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "rt-dev",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 5247
-    }
+    { "name": "rt-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5247 },
+    { "name": "rt-built", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs"], "port": 5248 }
   ]
 }

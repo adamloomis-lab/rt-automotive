@@ -9,20 +9,20 @@
     "preview": "vite preview --port 5247 --strictPort"
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^0.453.0",
-    "motion": "^12.40.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
+    "three": "^0.188.0",
     "wouter": "^3.3.5"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.14",
     "@types/react": "^19.2.1",
     "@types/react-dom": "^19.2.1",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^5.0.4",
+    "axe-core": "^4.14.1",
     "playwright": "^1.60.0",
-    "tailwindcss": "^4.1.14",
+    "sharp": "^0.35.6",
     "typescript": "~5.9.3",
     "vite": "^7.1.7"
   }

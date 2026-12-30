@@ -1,14 +1,13 @@
-import LegalLayout from '../components/LegalLayout'
+import Legal from '../components/Legal'
 import { company } from '../data/site'
 
 export default function Accessibility() {
   return (
-    <LegalLayout title="Accessibility Statement" updated="June 2026">
+    <Legal title="Accessibility Statement" updated="December 2026">
       <h2>Our commitment</h2>
       <p>
-        This site is built to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, the
-        standard referenced by the ADA for web accessibility. We review and update our
-        accessibility practices on an ongoing basis.
+        We want everyone to be able to use this site. We build it toward the Web Content
+        Accessibility Guidelines (WCAG) 2.1 Level AA and fix problems when we hear about them.
       </p>
 
       <h2>What we have done</h2>
@@ -34,8 +33,8 @@ export default function Accessibility() {
           readers can accurately announce their purpose.
         </li>
         <li>
-          Animations automatically reduce for users who have the Reduce Motion preference enabled
-          on their device.
+          The moving gears and other animations switch off for anyone with the Reduce Motion
+          setting turned on. A still picture takes their place.
         </li>
       </ul>
 
@@ -45,6 +44,6 @@ export default function Accessibility() {
         address it promptly. You can reach us by phone at{' '}
         <a href={company.phoneHref}>{company.phone}</a>.
       </p>
-    </LegalLayout>
+    </Legal>
   )
 }

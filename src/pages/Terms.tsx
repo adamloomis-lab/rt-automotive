@@ -1,9 +1,9 @@
-import LegalLayout from '../components/LegalLayout'
+import Legal from '../components/Legal'
 import { company } from '../data/site'
 
 export default function Terms() {
   return (
-    <LegalLayout title="Terms of Service" updated="June 2026">
+    <Legal title="Terms of Service" updated="December 2026">
       <p>
         Welcome to the {company.name} website (the &ldquo;Site&rdquo;), operated by {company.name}.
         By accessing or using the Site, you agree to these Terms of Service. If you do not agree,
@@ -55,6 +55,6 @@ export default function Terms() {
         Questions about these Terms? Call us at <a href={company.phoneHref}>{company.phone}</a> or
         visit {company.addressOneLine}.
       </p>
-    </LegalLayout>
+    </Legal>
   )
 }

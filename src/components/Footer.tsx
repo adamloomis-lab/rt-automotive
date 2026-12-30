@@ -1,178 +1,56 @@
 import { Link } from 'wouter'
-import { Phone, MapPin, Clock, Facebook, Star } from 'lucide-react'
-import Logo from './Logo'
-import { company } from '../data/site'
-
-// 4-column footer (adapted from the mvpblocks Footer4Col): next/link -> wouter,
-// shadcn tokens -> the R/T dark/red theme, real R/T links + NAP, no email.
-
-const exploreLinks = [
-  { text: 'Home', href: '/' },
-  { text: 'Services', href: '/services' },
-  { text: 'About Us', href: '/about' },
-  { text: 'Contact', href: '/contact' },
-]
-
-const serviceLinks = [
-  { text: 'Transmission Repair', href: '/services' },
-  { text: 'Transmission Service', href: '/services' },
-  { text: 'Engine Diagnostics', href: '/services' },
-  { text: 'Brakes & Suspension', href: '/services' },
-]
-
-const helpfulLinks = [
-  { text: 'Book Service', href: '/contact', hasIndicator: true },
-  { text: 'Read Our Reviews', href: '/#reviews' },
-  { text: 'Privacy Policy', href: '/privacy' },
-  { text: 'Terms of Service', href: '/terms' },
-  { text: 'Accessibility', href: '/accessibility' },
-]
-
-const linkCls = 'text-chalk-dim transition-colors hover:text-chalk'
-const headingCls = 'font-cond text-headline-sm font-bold uppercase text-gold'
+import { company, services } from '../data/site'
 
 export default function Footer() {
-  const year = new Date().getFullYear()
   return (
-    <footer className="w-full border-t-2 border-crimson bg-pitch-deep text-chalk-dim">
-      <div className="container-x pt-16 pb-6 lg:pt-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {/* Brand */}
-          <div>
-            <Logo className="h-12" />
-            <p className="mt-6 max-w-md text-body-md leading-relaxed">
-              {company.tagline} Wadsworth&rsquo;s family-run transmission and auto repair shop, doing
-              honest work on all makes and models.
-            </p>
-            <ul className="mt-7 flex gap-3">
-              <li>
-                <a
-                  href={company.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded border border-line text-chalk transition-colors hover:border-crimson hover:text-crimson-light"
-                >
-                  <span className="sr-only">R/T Automotive on Facebook</span>
-                  <Facebook className="size-5" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={company.mapsReviews}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded border border-line text-chalk transition-colors hover:border-crimson hover:text-crimson-light"
-                >
-                  <span className="sr-only">R/T Automotive reviews on Google</span>
-                  <Star className="size-5" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-2">
-            <div>
-              <p className={headingCls}>Explore</p>
-              <ul className="mt-6 space-y-3 text-sm">
-                {exploreLinks.map(({ text, href }) => (
-                  <li key={text}>
-                    <Link href={href} className={linkCls}>
-                      {text}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className={headingCls}>Services</p>
-              <ul className="mt-6 space-y-3 text-sm">
-                {serviceLinks.map(({ text, href }) => (
-                  <li key={text}>
-                    <Link href={href} className={linkCls}>
-                      {text}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className={headingCls}>Helpful</p>
-              <ul className="mt-6 space-y-3 text-sm">
-                {helpfulLinks.map(({ text, href, hasIndicator }) => (
-                  <li key={text}>
-                    <Link href={href} className={`flex items-center gap-1.5 ${linkCls}`}>
-                      <span>{text}</span>
-                      {hasIndicator && (
-                        <span className="relative flex size-2">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson opacity-75" />
-                          <span className="relative inline-flex size-2 rounded-full bg-crimson" />
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <p className={headingCls}>Contact</p>
-              <ul className="mt-6 space-y-4 text-sm">
-                <li>
-                  <a href={company.phoneHref} className="flex items-start gap-2.5 hover:text-chalk">
-                    <Phone className="size-5 shrink-0 text-crimson" />
-                    <span className="flex-1">{company.phone}</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={company.mapsDir}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-2.5 hover:text-chalk"
-                  >
-                    <MapPin className="size-5 shrink-0 text-crimson" />
-                    <address className="flex-1 not-italic">
-                      {company.address.street}
-                      <br />
-                      {company.address.city}, {company.address.state} {company.address.zip}
-                    </address>
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Clock className="size-5 shrink-0 text-crimson" />
-                  <span className="flex-1">
-                    Mon-Fri: 9am-5pm
-                    <br />
-                    Sat &amp; Sun: Closed
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-12 border-t border-line-soft pt-6">
-          <div className="flex flex-col items-center justify-between gap-4 text-label-sm uppercase tracking-[0.16em] text-chalk-faint sm:flex-row">
-            <span className="order-2 sm:order-1">
-              © {year} {company.legalName}. All rights reserved.
-            </span>
-            <span className="order-1 sm:order-2">
-              Website by{' '}
-              <a
-                href="https://adamloomismarketing.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-chalk-dim transition-colors hover:text-crimson-light"
-              >
-                Adam Loomis Marketing
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <div className="foot-brand">
+          <img src="/images/logo.webp" srcSet="/images/logo-sm.webp 300w, /images/logo.webp 520w" sizes="240px" width={520} height={204} alt="R/T Automotive and Transmission LLC" loading="lazy" />
+          <p>{company.tagline}</p>
+          <ul className="social">
+            <li>
+              <a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label="R/T Automotive on Facebook (opens in a new tab)">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.700 21v-8h2.700l.4-3.200h-3.100v-2c0-.9.300-1.500 1.600-1.500h1.600V3.500c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.500-4 4.100v2.300H7.800V13h2.700v8h3.200Z" /></svg>
               </a>
-            </span>
-          </div>
+            </li>
+            <li>
+              <a href={company.google} target="_blank" rel="noopener noreferrer" aria-label="R/T Automotive on Google Maps (opens in a new tab)">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2Zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600Z" /></svg>
+              </a>
+            </li>
+          </ul>
         </div>
+        <nav aria-label="Services">
+          <p className="foot-h">Services</p>
+          <ul>{services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title}</Link></li>)}</ul>
+        </nav>
+        <nav aria-label="Site">
+          <p className="foot-h">Site</p>
+          <ul>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/services">All services</Link></li>
+            <li><Link href="/about">The shop</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+          </ul>
+        </nav>
+        <div>
+          <p className="foot-h">Visit</p>
+          <address>
+            <a href={company.mapsDir} target="_blank" rel="noopener noreferrer">{company.address.street}<br />Wadsworth, OH {company.address.zip}</a>
+            <a href={company.phoneHref}>{company.phone}</a>
+          </address>
+          <p>Monday to Friday, 9 am to 5 pm<br />Closed Saturday and Sunday</p>
+        </div>
+      </div>
+      <div className="wrap foot-end">
+        <p>© {new Date().getFullYear()} {company.legalName}</p>
+        <ul>
+          <li><Link href="/privacy">Privacy</Link></li>
+          <li><Link href="/terms">Terms</Link></li>
+          <li><Link href="/accessibility">Accessibility</Link></li>
+        </ul>
+        <p>Website by <a href="https://adamloomismarketing.com" target="_blank" rel="noopener noreferrer">Adam Loomis Marketing</a></p>
       </div>
     </footer>
   )

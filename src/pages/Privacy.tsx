@@ -1,13 +1,13 @@
-import LegalLayout from '../components/LegalLayout'
+import Legal from '../components/Legal'
 import { company } from '../data/site'
 
 export default function Privacy() {
   return (
-    <LegalLayout title="Privacy Policy" updated="June 2026">
+    <Legal title="Privacy Policy" updated="December 2026">
       <p>
         This Privacy Policy explains how {company.name} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
         &ldquo;our&rdquo;) handles information collected through our website (the
-        &ldquo;Site&rdquo;). We&rsquo;re a local repair shop, not a data company, we collect as
+        &ldquo;Site&rdquo;). We&rsquo;re a local repair shop, not a data company. We collect as
         little as possible and never sell your information.
       </p>
 
@@ -34,10 +34,17 @@ export default function Privacy() {
         host), and only as needed to provide those services or when required by law.
       </p>
 
-      <h2>Cookies</h2>
+      <h2>Cookies and Visit Counting</h2>
       <p>
-        The Site may use basic cookies or similar technologies needed for it to function and to
-        understand general usage. You can control cookies through your browser settings.
+        We use a visitor counting service called Simply Visible to see how many people use the Site
+        and which pages they read. It may store a small cookie or similar record in your browser. If
+        you choose &ldquo;No thanks&rdquo; on our cookie notice, we remember that and stop loading it
+        on later pages and visits. You can also clear or block cookies in your browser settings.
+      </p>
+      <p>
+        We show our Google rating on the Site, but your browser does not contact Google for it. The
+        Google map on our contact page loads only if you press &ldquo;Show the map.&rdquo; After
+        that, Google&rsquo;s own privacy policy applies.
       </p>
 
       <h2>Your Choices</h2>
@@ -58,6 +65,6 @@ export default function Privacy() {
         visit us at {company.addressOneLine}. You can also reach us through our{' '}
         <a href="/contact">contact page</a>.
       </p>
-    </LegalLayout>
+    </Legal>
   )
 }

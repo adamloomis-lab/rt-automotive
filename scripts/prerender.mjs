@@ -4,7 +4,7 @@
 // JSON-LD into <head>, and writes dist/<route>/index.html. Then emits
 // sitemap.xml and robots.txt.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,7 +16,12 @@ const { render, getPageMeta, ALL_ROUTES, SITE_URL } = await import(
   join(ROOT, 'dist-server', 'entry-server.js')
 )
 
-const template = readFileSync(join(DIST, 'index.html'), 'utf-8')
+// Ask for the two fonts right away, so the headline does not wait on the stylesheet.
+const fonts = readdirSync(join(DIST, 'assets'))
+  .filter((f) => f.endsWith('.woff2'))
+  .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
+  .join('\n    ')
+const template = readFileSync(join(DIST, 'index.html'), 'utf-8').replace('<!--SEO_HEAD-->', `${fonts}\n    <!--SEO_HEAD-->`)
 
 const esc = (s) =>
   String(s)
@@ -49,11 +54,12 @@ function headBlock(meta) {
 }
 
 let count = 0
-for (const route of ALL_ROUTES) {
+// '/404' has no matching route, so it renders the not-found page. Netlify serves dist/404.html with a real 404.
+for (const route of [...ALL_ROUTES, '/404']) {
   const meta = getPageMeta(route)
   const appHtml = render(route)
 
-  const page = template
+  const page = (route === '/404' ? template.replace('index, follow, max-image-preview:large', 'noindex') : template)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(
       /<meta\s+name="description"[^>]*>/,
@@ -62,7 +68,7 @@ for (const route of ALL_ROUTES) {
     .replace('<!--SEO_HEAD-->', headBlock(meta))
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
 
-  const outPath = route === '/' ? join(DIST, 'index.html') : join(DIST, route, 'index.html')
+  const outPath = route === '/404' ? join(DIST, '404.html') : route === '/' ? join(DIST, 'index.html') : join(DIST, route, 'index.html')
   mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, page)
   count++
